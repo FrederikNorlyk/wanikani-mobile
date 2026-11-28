@@ -61,11 +61,11 @@
 <AlertDialog bind:open={isShowingAlertDialog}>
 	<AlertDialogContent>
 		<AlertDialogHeader>
-			<AlertDialogTitle
-				>Are you sure that you want to log out?
+			<AlertDialogTitle>
+				Are you sure that you want to log out?
 			</AlertDialogTitle>
-			<AlertDialogDescription
-				>This action will reset all of your practice progress.
+			<AlertDialogDescription>
+				This action will reset all of your practice progress.
 			</AlertDialogDescription>
 		</AlertDialogHeader>
 		<AlertDialogFooter>
@@ -76,7 +76,8 @@
 					isShowingAlertDialog = false;
 					logOut();
 				}}
-				>Log out
+			>
+				Log out
 			</AlertDialogAction>
 		</AlertDialogFooter>
 	</AlertDialogContent>

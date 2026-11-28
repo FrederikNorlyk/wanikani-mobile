@@ -77,9 +77,9 @@
 
 <section class="flex flex-auto flex-col gap-2">
 	<div class="flex place-items-center gap-2">
-		<Button class="w-20" buttonColor="red" onclick={onCancel} size="xs"
-			><ArrowLeft /></Button
-		>
+		<Button class="w-20" buttonColor="red" onclick={onCancel} size="xs">
+			<ArrowLeft />
+		</Button>
 		<Progress value={progress()} />
 	</div>
 
@@ -127,7 +127,8 @@
 					isShowingAnswer = true;
 				}}
 				size="medium"
-				>Show answer
+			>
+				Show answer
 			</Button>
 		{/if}
 	</div>

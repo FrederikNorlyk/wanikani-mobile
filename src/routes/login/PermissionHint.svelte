@@ -2,8 +2,9 @@
 	<p class="font-semibold">
 		Make sure your token has the permission <code
 			class="rounded-[0.7rem] px-2 py-[0.1rem] font-mono font-bold whitespace-nowrap"
-			>reviews:create</code
 		>
+			reviews:create
+		</code>
 	</p>
 </div>
 

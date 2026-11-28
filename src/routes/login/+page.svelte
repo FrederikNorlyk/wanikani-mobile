@@ -108,8 +108,10 @@
 			<div class="grid gap-[0.45rem]">
 				<label
 					class="text-[clamp(1.1rem,4vw,1.4rem)] font-[650]"
-					for="api-token">API Token</label
+					for="api-token"
 				>
+					API Token
+				</label>
 				<TextField
 					{...login.fields._apiToken.as('text')}
 					id="api-token"

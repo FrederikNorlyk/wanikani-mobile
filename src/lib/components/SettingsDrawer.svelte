@@ -74,9 +74,9 @@
 			>
 				<header class="mb-6">
 					<Drawer.Title class="text-2xl font-semibold">Settings</Drawer.Title>
-					<Drawer.Description class="mt-1 opacity-75"
-						>Customize your experience.</Drawer.Description
-					>
+					<Drawer.Description class="mt-1 opacity-75">
+						Customize your experience.
+					</Drawer.Description>
 				</header>
 
 				<fieldset class="space-y-4">
@@ -110,8 +110,9 @@
 									/>
 									<span
 										class="flex min-h-11 items-center justify-center rounded-xl border border-foreground/30 p-2 peer-checked:bg-foreground peer-checked:text-background peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-foreground"
-										>{audioChoice}</span
 									>
+										{audioChoice}
+									</span>
 								</label>
 							{/each}
 						</div>
@@ -145,7 +146,8 @@
 								buttonColor="red"
 								href={resolve('pwa-instructions')}
 								size="small"
-								>View installation instructions
+							>
+								View installation instructions
 								<BadgeInfo aria-hidden="true" />
 							</AnchorButton>
 						{:else if notificationPermission === 'default'}
