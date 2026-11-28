@@ -104,10 +104,9 @@
 	<AlertDialogContent>
 		<AlertDialogHeader>
 			<AlertDialogTitle>Are you sure?</AlertDialogTitle>
-			<AlertDialogDescription
-				>This action will reset all progress in level <b>{level}</b
-				>.</AlertDialogDescription
-			>
+			<AlertDialogDescription>
+				This action will reset all progress in level <b>{level}</b>.
+			</AlertDialogDescription>
 		</AlertDialogHeader>
 		<AlertDialogFooter>
 			<AlertDialogCancel class="h-12">Cancel</AlertDialogCancel>
@@ -118,7 +117,8 @@
 						refreshCounter += 1;
 						isShowingAlertDialog = false;
 					})}
-				>Reset
+			>
+				Reset
 			</AlertDialogAction>
 		</AlertDialogFooter>
 	</AlertDialogContent>

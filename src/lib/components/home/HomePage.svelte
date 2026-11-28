@@ -90,8 +90,8 @@
 				<span class="flex items-center gap-3">
 					<Settings />
 
-					<span class="flex gap-1"
-						>Settings
+					<span class="flex gap-1">
+						Settings
 						{#if !hasSeenNotificationSubscribeButton}
 							<NotificationBadge class="mb-2 h-4 w-4" />
 						{/if}

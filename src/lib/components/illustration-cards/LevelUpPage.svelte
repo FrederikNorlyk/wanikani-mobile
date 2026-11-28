@@ -39,7 +39,8 @@
 				onContinue();
 			}}
 			size="medium"
-			>Continue
+		>
+			Continue
 		</Button>
 	{/snippet}
 </CenteredCardLayout>

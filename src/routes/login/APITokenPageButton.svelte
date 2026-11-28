@@ -22,9 +22,9 @@
 		>
 			Open WaniKani API token page
 		</strong>
-		<small class="text-[clamp(0.8rem,3vw,0.95rem)] font-medium text-foreground"
-			>You’ll be taken to WaniKani’s website.</small
-		>
+		<small class="text-[clamp(0.8rem,3vw,0.95rem)] font-medium text-foreground">
+			You’ll be taken to WaniKani’s website.
+		</small>
 	</span>
 </a>
 
