@@ -129,11 +129,9 @@
 
 			const metadata = AppMetadataRepository.get();
 
-			// eslint-disable-next-line svelte/prefer-svelte-reactivity
 			const lastFetchedDate = new Date(metadata.lastAssignmentsFetchTimestamp);
 			lastFetchedDate.setMinutes(0, 0, 0);
 
-			// eslint-disable-next-line svelte/prefer-svelte-reactivity
 			const currentDate = new Date();
 			currentDate.setMinutes(0, 0, 0);
 

@@ -8,6 +8,8 @@
 	}
 
 	let { children, class: className = '' }: Props = $props();
+
+	const hello = "";
 </script>
 
 <section

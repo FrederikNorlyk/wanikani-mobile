@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc"
+  ],
+  "categories": {
+    "correctness": "error",
+		"pedantic": "error",
+		"perf": "error",
+		"style": "error",
+		"suspicious": "error"
+  },
+  "rules": {},
+  "env": {
+    "builtin": true
+  },
+	"options": {
+		"denyWarnings": true,
+		"typeAware": true,
+		"typeCheck": true
+	}
+}

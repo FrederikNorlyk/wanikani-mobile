@@ -6,7 +6,6 @@
 	<p class={className}>{subject.characters}</p>
 {:else if subject.characterImageSvg}
 	<span class={className}>
-		<!-- eslint-disable-next-line svelte/no-at-html-tags we trust the svg from WaniKani-->
 		{@html subject.characterImageSvg}
 	</span>
 {:else}
