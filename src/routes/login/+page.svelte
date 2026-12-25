@@ -127,7 +127,9 @@
 					Paste your personal access token to continue.
 				</p>
 
-				{#each login.fields._apiToken.issues() as issue, i (issue.message + ':' + i)}
+				{#each
+					login.fields._apiToken.issues() as issue, i (issue.message + ':' + i)
+				}
 					<FieldError>{issue.message}</FieldError>
 				{/each}
 			</div>
