@@ -33,7 +33,7 @@
 	rel="external"
 	target="_blank"
 >
-	<SubjectCard class="min-h-50 gap-3 sm:min-h-60 " {subject}>
+	<SubjectCard class="min-h-50 gap-3 sm:min-h-60" {subject}>
 		<div class="flex w-full items-center text-left text-lg font-medium">
 			<span class="flex-1">{subjectType}</span>
 

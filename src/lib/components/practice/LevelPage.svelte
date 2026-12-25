@@ -116,7 +116,8 @@
 					ProgressRepository.deleteByLevel(level).then(() => {
 						refreshCounter += 1;
 						isShowingAlertDialog = false;
-					})}
+					})
+				}
 			>
 				Reset
 			</AlertDialogAction>

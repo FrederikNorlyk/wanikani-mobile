@@ -24,8 +24,9 @@
 	)}
 	class:kanji={subject.type === 'kanji'}
 	class:radical={subject.type === 'radical'}
-	class:vocab={subject.type === 'vocabulary' ||
-		subject.type === 'kana_vocabulary'}
+	class:vocab={
+		subject.type === 'vocabulary' || subject.type === 'kana_vocabulary'
+	}
 	{...restProps}
 >
 	{@render children()}
