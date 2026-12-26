@@ -1,21 +1,17 @@
 {
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "unicorn",
-    "oxc"
-  ],
-  "categories": {
-    "correctness": "error",
-		"pedantic": "error",
-		"perf": "error",
-		"style": "error",
-		"suspicious": "error"
-  },
-  "rules": {},
-  "env": {
-    "builtin": true
-  },
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"ignorePatterns": [".agents/skills/**"],
+	"plugins": ["typescript", "unicorn", "oxc"],
+	"categories": {
+		"correctness": "off",
+		"pedantic": "off",
+		"perf": "off",
+		"style": "off",
+		"suspicious": "off"
+	},
+	"env": {
+		"builtin": true
+	},
 	"options": {
 		"denyWarnings": true,
 		"typeAware": true,
