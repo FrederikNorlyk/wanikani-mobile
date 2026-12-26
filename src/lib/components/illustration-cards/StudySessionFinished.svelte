@@ -53,13 +53,12 @@
 				src: ochanoma_mu_notv,
 				paragraph: ''
 			};
-		} else {
-			return {
-				alt: 'An illustration of a man who has experienced failure collapsing forward in despair.',
-				src: pose_zasetsu,
-				paragraph: 'Better luck next time...'
-			};
 		}
+		return {
+			alt: 'An illustration of a man who has experienced failure collapsing forward in despair.',
+			src: pose_zasetsu,
+			paragraph: 'Better luck next time...'
+		};
 	});
 </script>
 

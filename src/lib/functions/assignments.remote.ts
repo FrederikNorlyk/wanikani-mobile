@@ -129,9 +129,10 @@ export const getNextReviewData = query(
 			nextUrl = parsed.pages.next_url;
 		}
 
-		const lowestDateMS = numberOfReviewsPerHour.size
-			? Math.min(...numberOfReviewsPerHour.keys())
-			: null;
+		const lowestDateMS =
+			numberOfReviewsPerHour.size > 0
+				? Math.min(...numberOfReviewsPerHour.keys())
+				: null;
 
 		if (lowestDateMS === null) {
 			return null;

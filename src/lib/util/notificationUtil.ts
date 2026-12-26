@@ -28,7 +28,7 @@ export async function getSubscription(): Promise<PushSubscription | undefined> {
 		return subscription;
 	}
 
-	return await registration.pushManager.subscribe({
+	return registration.pushManager.subscribe({
 		userVisibleOnly: true,
 		applicationServerKey: base64UrlToUint8Array(PUBLIC_VAPID)
 	});

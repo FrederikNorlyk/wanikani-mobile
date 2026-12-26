@@ -25,7 +25,7 @@ export const login = form(
 	}
 );
 
-export const logOut = command(v.object({}), async () => {
+export const logOut = command(v.object({}), () => {
 	const { cookies } = getRequestEvent();
 	CookieUtil.delete(cookies, 'api_token');
 });

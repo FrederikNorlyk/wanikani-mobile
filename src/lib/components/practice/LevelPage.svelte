@@ -58,9 +58,9 @@
 		};
 	});
 
-	async function buildPracticeSession() {
+	function buildPracticeSession() {
 		const remainingSubjects = subjects.filter(
-			(subject) => !progress.find((p) => p.subjectId === subject.id)
+			(subject) => !progress.some((p) => p.subjectId === subject.id)
 		);
 
 		setStudySession({

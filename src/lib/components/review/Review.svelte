@@ -26,7 +26,7 @@
 
 	const settings = SettingsRepository.get();
 
-	let audioElement: HTMLAudioElement | undefined = $state(undefined);
+	let audioElement: HTMLAudioElement | undefined = $state();
 	let isShowingAnswer = $state(false);
 
 	const secondaryMeanings = $derived(subject.secondaryMeanings);

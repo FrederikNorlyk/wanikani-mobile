@@ -42,14 +42,14 @@
 	let numberOfLessons = $state(0);
 	let nextReviewData = $state<NextReviewData | null>(null);
 	let appState = $state<AppState>('loading');
-	let user = $state<User | undefined>(undefined);
+	let user = $state<User | undefined>();
 
 	// Used by the StudySessionFinished component to skip the 5-second wait
 	let timeoutAbortController = $state(new AbortController());
 
 	const subject = $derived(async () => {
 		if (studySession().index >= studySession().subjectIds.length) {
-			return undefined;
+			return;
 		}
 
 		const subjectId = studySession().subjectIds[studySession().index];
@@ -87,9 +87,8 @@
 					toast.error('Could not get assignments');
 				});
 
-			promises.push(assignmentPromise);
-
 			promises.push(
+				assignmentPromise,
 				LessonAPI.getAvailableLessonsCount()
 					.then((count) => {
 						numberOfLessons = count;

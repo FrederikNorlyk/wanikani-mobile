@@ -15,10 +15,8 @@ interface SyncHandlers {
 
 // TODO: Replace with `idb` npm package.
 export default class SubjectsRepository {
-	public static async count(): Promise<number> {
-		return await withStore(SUBJECTS_STORE, 'readonly', (store) =>
-			store.count()
-		);
+	public static count(): Promise<number> {
+		return withStore(SUBJECTS_STORE, 'readonly', (store) => store.count());
 	}
 
 	/**
@@ -34,7 +32,7 @@ export default class SubjectsRepository {
 
 		const db = await openDb();
 
-		return await new Promise<Record<number, number>>((resolve, reject) => {
+		return new Promise<Record<number, number>>((resolve, reject) => {
 			const transaction = db.transaction(SUBJECTS_STORE, 'readonly');
 			const store = transaction.objectStore(SUBJECTS_STORE);
 			const index = store.index(IDX_SUBJECT_LEVEL);
@@ -55,18 +53,23 @@ export default class SubjectsRepository {
 				cursor.continue();
 			};
 
-			request.onerror = () =>
+			request.onerror = () => {
 				reject(request.error ?? new Error('IndexedDB cursor failed.'));
+			};
 
-			transaction.oncomplete = () => resolve(counts);
+			transaction.oncomplete = () => {
+				resolve(counts);
+			};
 
-			transaction.onabort = () =>
+			transaction.onabort = () => {
 				reject(
 					transaction.error ?? new Error('IndexedDB transaction aborted.')
 				);
+			};
 
-			transaction.onerror = () =>
+			transaction.onerror = () => {
 				reject(transaction.error ?? new Error('IndexedDB transaction failed.'));
+			};
 		});
 	}
 
@@ -95,21 +98,19 @@ export default class SubjectsRepository {
 		return subject;
 	}
 
-	public static async getSubjectsByLevel(level: number): Promise<Subject[]> {
+	public static getSubjectsByLevel(level: number): Promise<Subject[]> {
 		return withStore(SUBJECTS_STORE, 'readonly', (store) =>
 			store.index(IDX_SUBJECT_LEVEL).getAll(level)
 		);
 	}
 
-	public static async getSubjectsByType(
-		type: Subject['type']
-	): Promise<Subject[]> {
+	public static getSubjectsByType(type: Subject['type']): Promise<Subject[]> {
 		return withStore(SUBJECTS_STORE, 'readonly', (store) =>
 			store.index(IDX_SUBJECT_TYPE).getAll(type)
 		);
 	}
 
-	public static async getSubjectsByLevelAndType(
+	public static getSubjectsByLevelAndType(
 		level: number,
 		type: Subject['type']
 	): Promise<Subject[]> {
@@ -129,11 +130,15 @@ export default class SubjectsRepository {
 				store.put(subject);
 			}
 
-			tx.oncomplete = () => resolve();
-			tx.onabort = () =>
+			tx.oncomplete = () => {
+				resolve();
+			};
+			tx.onabort = () => {
 				reject(tx.error ?? new Error('IndexedDB transaction aborted.'));
-			tx.onerror = () =>
+			};
+			tx.onerror = () => {
 				reject(tx.error ?? new Error('IndexedDB transaction failed.'));
+			};
 		});
 	}
 

@@ -26,19 +26,23 @@ export async function deleteAll(): Promise<void> {
 
 		const request = indexedDB.deleteDatabase(DB_NAME);
 
-		request.onsuccess = () => resolve();
+		request.onsuccess = () => {
+			resolve();
+		};
 
-		request.onerror = () =>
+		request.onerror = () => {
 			reject(
 				request.error ?? new Error('Failed to delete IndexedDB database.')
 			);
+		};
 
-		request.onblocked = () =>
+		request.onblocked = () => {
 			reject(
 				new Error(
 					'Failed to delete IndexedDB database because it is blocked (another tab/window may still be using it).'
 				)
 			);
+		};
 	});
 }
 
@@ -62,10 +66,13 @@ export function openDb(): Promise<IDBDatabase> {
 			ProgressRepository.onUpgradeNeeded(db, request);
 		};
 
-		request.onsuccess = () => resolve(request.result);
+		request.onsuccess = () => {
+			resolve(request.result);
+		};
 
-		request.onerror = () =>
+		request.onerror = () => {
 			reject(request.error ?? new Error('Failed to open IndexedDB.'));
+		};
 	});
 
 	return openPromise;
@@ -84,12 +91,16 @@ export async function withStore<T>(
 
 		const request = fn(store);
 
-		request.onsuccess = () => resolve(request.result);
+		request.onsuccess = () => {
+			resolve(request.result);
+		};
 
-		request.onerror = () =>
+		request.onerror = () => {
 			reject(request.error ?? new Error('IndexedDB request failed.'));
+		};
 
-		transaction.onabort = () =>
+		transaction.onabort = () => {
 			reject(transaction.error ?? new Error('IndexedDB transaction aborted.'));
+		};
 	});
 }

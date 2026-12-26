@@ -24,7 +24,7 @@ export default class ProgressRepository {
 
 		const db = await openDb();
 
-		return await new Promise<Record<number, number>>((resolve, reject) => {
+		return new Promise<Record<number, number>>((resolve, reject) => {
 			const transaction = db.transaction(PROGRESS_STORE, 'readonly');
 			const store = transaction.objectStore(PROGRESS_STORE);
 			const index = store.index(IDX_PROGRESS_LEVEL);
@@ -45,22 +45,27 @@ export default class ProgressRepository {
 				cursor.continue();
 			};
 
-			request.onerror = () =>
+			request.onerror = () => {
 				reject(request.error ?? new Error('IndexedDB cursor failed.'));
+			};
 
-			transaction.oncomplete = () => resolve(counts);
+			transaction.oncomplete = () => {
+				resolve(counts);
+			};
 
-			transaction.onabort = () =>
+			transaction.onabort = () => {
 				reject(
 					transaction.error ?? new Error('IndexedDB transaction aborted.')
 				);
+			};
 
-			transaction.onerror = () =>
+			transaction.onerror = () => {
 				reject(transaction.error ?? new Error('IndexedDB transaction failed.'));
+			};
 		});
 	}
 
-	public static async getByLevel(level: number): Promise<Progress[]> {
+	public static getByLevel(level: number): Promise<Progress[]> {
 		return withStore(PROGRESS_STORE, 'readonly', (store) =>
 			store.index(IDX_PROGRESS_LEVEL).getAll(level)
 		);
@@ -82,13 +87,17 @@ export default class ProgressRepository {
 
 			store.put(progress);
 
-			tx.oncomplete = () => resolve();
+			tx.oncomplete = () => {
+				resolve();
+			};
 
-			tx.onabort = () =>
+			tx.onabort = () => {
 				reject(tx.error ?? new Error('IndexedDB transaction aborted.'));
+			};
 
-			tx.onerror = () =>
+			tx.onerror = () => {
 				reject(tx.error ?? new Error('IndexedDB transaction failed.'));
+			};
 		});
 	}
 
@@ -113,18 +122,23 @@ export default class ProgressRepository {
 				cursor.continue();
 			};
 
-			request.onerror = () =>
+			request.onerror = () => {
 				reject(request.error ?? new Error('IndexedDB cursor failed.'));
+			};
 
-			transaction.oncomplete = () => resolve();
+			transaction.oncomplete = () => {
+				resolve();
+			};
 
-			transaction.onabort = () =>
+			transaction.onabort = () => {
 				reject(
 					transaction.error ?? new Error('IndexedDB transaction aborted.')
 				);
+			};
 
-			transaction.onerror = () =>
+			transaction.onerror = () => {
 				reject(transaction.error ?? new Error('IndexedDB transaction failed.'));
+			};
 		});
 	}
 

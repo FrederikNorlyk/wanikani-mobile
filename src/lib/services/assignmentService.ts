@@ -66,8 +66,6 @@ function sortAssignments(
 				return aOrder - bOrder;
 			});
 			break;
-		case 'shuffled':
-		case 'lower_levels_first': // Unsupported
 		default:
 			for (let i = assignments.length - 1; i > 0; i--) {
 				const randomIndex = Math.floor(Math.random() * (i + 1));

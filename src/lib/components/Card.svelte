@@ -9,7 +9,7 @@
 
 	let { children, class: className = '' }: Props = $props();
 
-	const hello = "";
+	const hello = '';
 </script>
 
 <section
