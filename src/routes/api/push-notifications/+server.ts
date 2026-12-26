@@ -7,10 +7,11 @@ import {
 import { PUBLIC_VAPID } from '$app/env/public';
 import { neon } from '@neondatabase/serverless';
 import { sendNotification, setVapidDetails } from 'web-push';
+import type { RequestEvent } from '@sveltejs/kit';
 
 setVapidDetails(`mailto:${CONTACT_EMAIL}`, PUBLIC_VAPID, PRIVATE_VAPID);
 
-export async function GET({ request }) {
+export async function GET({ request }: RequestEvent) {
 	const secret = request.headers.get('x-cron-secret');
 
 	if (secret !== CRON_SECRET) {

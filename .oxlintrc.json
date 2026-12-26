@@ -3,7 +3,7 @@
 	"ignorePatterns": [".agents/skills/**"],
 	"plugins": ["typescript", "unicorn", "oxc"],
 	"categories": {
-		"correctness": "off",
+		"correctness": "error",
 		"pedantic": "off",
 		"perf": "off",
 		"style": "off",
