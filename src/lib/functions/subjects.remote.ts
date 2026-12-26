@@ -121,6 +121,7 @@ export const getAllSubjects = query(async () => {
 	let subjects: Subject[] = [];
 
 	while (nextUrl) {
+		// oxlint-disable-next-line no-await-in-loop -- Each response provides the next page URL.
 		const json = await sendHTTPRequest(nextUrl, { method: 'GET' });
 		let response;
 		try {
@@ -133,7 +134,7 @@ export const getAllSubjects = query(async () => {
 			throw e;
 		}
 
-		subjects = [...subjects, ...response.data];
+		subjects.push(...response.data);
 		nextUrl = response.pages.next_url;
 	}
 

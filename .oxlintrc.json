@@ -5,7 +5,7 @@
 	"categories": {
 		"correctness": "error",
 		"pedantic": "off",
-		"perf": "off",
+		"perf": "error",
 		"style": "off",
 		"suspicious": "off"
 	},

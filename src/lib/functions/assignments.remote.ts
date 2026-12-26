@@ -33,6 +33,7 @@ export const getAvailableAssignments = query(async () => {
 	let assignments: Assignment[] = [];
 
 	while (nextUrl) {
+		// oxlint-disable-next-line no-await-in-loop -- Each response provides the next page URL.
 		const json = await sendHTTPRequest(nextUrl, {
 			method: 'GET',
 			searchParams: new URLSearchParams({
@@ -51,7 +52,7 @@ export const getAvailableAssignments = query(async () => {
 			throw e;
 		}
 
-		assignments = [...assignments, ...parsed.data];
+		assignments.push(...parsed.data);
 		nextUrl = parsed.pages.next_url;
 	}
 
@@ -91,6 +92,7 @@ export const getNextReviewData = query(
 		const numberOfReviewsPerHour = new Map<number, number>();
 
 		while (nextUrl) {
+			// oxlint-disable-next-line no-await-in-loop -- Each response provides the next page URL.
 			const json = await sendHTTPRequest(nextUrl, {
 				method: 'GET',
 				searchParams: new URLSearchParams({

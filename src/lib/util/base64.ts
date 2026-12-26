@@ -10,7 +10,7 @@ export function base64UrlToUint8Array(
 	const outputArray = new Uint8Array(rawData.length);
 
 	for (let i = 0; i < rawData.length; ++i) {
-		outputArray[i] = rawData.codePointAt(i);
+		outputArray[i] = rawData.codePointAt(i) ?? 0;
 	}
 
 	return outputArray;
