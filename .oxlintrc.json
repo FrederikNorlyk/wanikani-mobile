@@ -7,7 +7,7 @@
 		"pedantic": "off",
 		"perf": "error",
 		"style": "off",
-		"suspicious": "off"
+		"suspicious": "error"
 	},
 	"env": {
 		"builtin": true
@@ -16,5 +16,10 @@
 		"denyWarnings": true,
 		"typeAware": true,
 		"typeCheck": true
+	},
+	"rules": {
+		"unicorn/prefer-add-event-listener": "off",
+		"typescript/no-extraneous-class": "off",
+		"no-underscore-dangle": "off"
 	}
 }

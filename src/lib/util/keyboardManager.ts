@@ -14,8 +14,6 @@ type KeyboardShortcut = {
 export class KeyboardManager {
 	private readonly registeredShortcuts = new Map<string, () => void>();
 
-	public constructor() {}
-
 	public register(shortcut: KeyboardShortcut) {
 		this.registeredShortcuts.set(shortcut.key, shortcut.callback);
 

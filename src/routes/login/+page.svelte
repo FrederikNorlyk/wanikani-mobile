@@ -47,9 +47,10 @@
 		}
 	}
 
+	const onFocus = () => void tryAutoPasteFromClipboard();
+	const onVisibility = () => void tryAutoPasteFromClipboard();
+
 	onMount(() => {
-		const onFocus = () => void tryAutoPasteFromClipboard();
-		const onVisibility = () => void tryAutoPasteFromClipboard();
 		window.addEventListener('focus', onFocus);
 		document.addEventListener('visibilitychange', onVisibility);
 

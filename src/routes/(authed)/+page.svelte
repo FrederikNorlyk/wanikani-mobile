@@ -61,60 +61,60 @@
 		});
 	});
 
-	onMount(() => {
-		const refreshData = async () => {
-			appState = 'loading';
+	const refreshData = async () => {
+		appState = 'loading';
 
-			// Update the cached user
-			try {
-				user = await UserRepository.getUser({ forceSync: true });
-			} catch (e) {
+		// Update the cached user
+		try {
+			user = await UserRepository.getUser({ forceSync: true });
+		} catch (e) {
+			Log.error(e);
+			toast.error('Could not get user information');
+		}
+
+		const promises: Promise<void>[] = [];
+
+		const assignmentPromise = AssignmentService.refresh(
+			user?.reviewsPresentationOrder ?? 'shuffled'
+		)
+			.then(([a, n]) => {
+				assignments = a;
+				nextReviewData = n;
+			})
+			.catch((e) => {
 				Log.error(e);
-				toast.error('Could not get user information');
-			}
+				toast.error('Could not get assignments');
+			});
 
-			const promises: Promise<void>[] = [];
-
-			const assignmentPromise = AssignmentService.refresh(
-				user?.reviewsPresentationOrder ?? 'shuffled'
-			)
-				.then(([a, n]) => {
-					assignments = a;
-					nextReviewData = n;
+		promises.push(
+			assignmentPromise,
+			LessonAPI.getAvailableLessonsCount()
+				.then((count) => {
+					numberOfLessons = count;
 				})
 				.catch((e) => {
 					Log.error(e);
-					toast.error('Could not get assignments');
-				});
+					toast.error('Could not get available lessons');
+				})
+		);
+
+		if ((await SubjectsRepository.count()) === 0) {
+			appState = 'synchronizing';
 
 			promises.push(
-				assignmentPromise,
-				LessonAPI.getAvailableLessonsCount()
-					.then((count) => {
-						numberOfLessons = count;
-					})
-					.catch((e) => {
-						Log.error(e);
-						toast.error('Could not get available lessons');
-					})
+				SubjectsRepository.synchronize().catch((e) => {
+					Log.error(e);
+					toast.error('Could not synchronize with WaniKani');
+				})
 			);
+		}
 
-			if ((await SubjectsRepository.count()) === 0) {
-				appState = 'synchronizing';
+		Promise.all(promises).finally(() => {
+			appState = 'loaded';
+		});
+	};
 
-				promises.push(
-					SubjectsRepository.synchronize().catch((e) => {
-						Log.error(e);
-						toast.error('Could not synchronize with WaniKani');
-					})
-				);
-			}
-
-			Promise.all(promises).finally(() => {
-				appState = 'loaded';
-			});
-		};
-
+	onMount(() => {
 		void refreshData();
 
 		const handleVisibilityChange = () => {

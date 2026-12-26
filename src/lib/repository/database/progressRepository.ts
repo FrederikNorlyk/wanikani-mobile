@@ -39,8 +39,9 @@ export default class ProgressRepository {
 					return;
 				}
 
-				const level = cursor.key as number;
-				counts[level] = counts[level] + 1;
+				if (typeof cursor.key === 'number') {
+					counts[cursor.key] = counts[cursor.key] + 1;
+				}
 
 				cursor.continue();
 			};

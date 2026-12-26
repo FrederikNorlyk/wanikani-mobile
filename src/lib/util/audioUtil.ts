@@ -42,7 +42,7 @@ export default class AudioUtil {
 		}
 
 		if (audioOptions.length === 0) {
-			return;
+			return undefined;
 		}
 
 		const randomIndex = Math.floor(Math.random() * audioOptions.length);

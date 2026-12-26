@@ -80,7 +80,8 @@
 				if (isLevelCompleted) {
 					isShowingAlertDialog = true;
 				} else {
-					buildPracticeSession().then(onStartPractice);
+					buildPracticeSession();
+					onStartPractice();
 				}
 			}}
 			size="medium"
