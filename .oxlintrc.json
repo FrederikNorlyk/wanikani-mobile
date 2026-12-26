@@ -6,7 +6,6 @@
 		"correctness": "error",
 		"pedantic": "off",
 		"perf": "error",
-		"style": "off",
 		"suspicious": "error"
 	},
 	"env": {
