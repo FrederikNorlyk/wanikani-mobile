@@ -15,8 +15,8 @@
 		"prepare": "husky",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"lint": "oxlint",
-		"lint:fix": "oxlint --fix",
+		"lint": "svelte-kit sync && oxlint",
+		"lint:fix": "svelte-kit sync && oxlint --fix",
 		"format": "oxfmt",
 		"format:check": "oxfmt --check"
 	},
