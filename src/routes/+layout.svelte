@@ -25,22 +25,22 @@
 		left: 'calc(1rem + env(safe-area-inset-left, 0px))'
 	};
 
-	onMount(() => {
-		const clearNotifications = async () => {
-			try {
-				const registration = await navigator.serviceWorker?.ready;
+	const clearNotifications = async () => {
+		try {
+			const registration = await navigator.serviceWorker?.ready;
 
-				if (typeof registration?.getNotifications !== 'function') {
-					return;
-				}
-
-				const notifications = await registration.getNotifications();
-				notifications.forEach((notification) => notification.close());
-			} catch (error) {
-				console.warn('Could not clear review notifications', error);
+			if (typeof registration?.getNotifications !== 'function') {
+				return;
 			}
-		};
 
+			const notifications = await registration.getNotifications();
+			notifications.forEach((notification) => notification.close());
+		} catch (error) {
+			console.warn('Could not clear review notifications', error);
+		}
+	};
+
+	onMount(() => {
 		void navigator.serviceWorker?.ready.then((registration) => {
 			registration.active?.postMessage({ type: 'cache-images' });
 		});

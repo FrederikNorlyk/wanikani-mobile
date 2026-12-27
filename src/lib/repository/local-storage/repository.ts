@@ -1,6 +1,7 @@
 import Log from '#lib/util/log.ts';
 
 export abstract class Repository {
+	// oxlint-disable-next-line typescript/no-unnecessary-type-parameters
 	protected static read<T>(key: string): T | undefined {
 		const raw = localStorage.getItem(key);
 

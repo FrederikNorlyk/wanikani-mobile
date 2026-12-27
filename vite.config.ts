@@ -19,16 +19,16 @@ export default defineConfig(({ mode }) => {
 			}),
 			tailwindcss(),
 			sveltekit({
+				adapter: adapter(),
 				compilerOptions: { experimental: { async: true } },
 				csp: {
 					directives: {
+						'frame-ancestors': ['self'],
 						'script-src': ['self'],
-						'worker-src': ['self', 'blob:'],
-						'frame-ancestors': ['self']
+						'worker-src': ['self', 'blob:']
 					}
 				},
-				experimental: { remoteFunctions: true },
-				adapter: adapter()
+				experimental: { remoteFunctions: true }
 			})
 		]
 	};

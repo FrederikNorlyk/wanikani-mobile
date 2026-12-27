@@ -35,6 +35,6 @@ const schema = v.pipe(
 export const createReview = query(schema, async (body) => {
 	await sendHTTPRequest('https://api.wanikani.com/v2/reviews/', {
 		method: 'POST',
-		body: body
+		body
 	});
 });

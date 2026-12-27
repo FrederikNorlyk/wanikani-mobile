@@ -16,16 +16,15 @@ export default class UserRepository extends Repository {
 			const user = await UserAPI.getUser();
 			Repository.write(KEY, user);
 			return user;
-		} else {
-			let user: User | undefined = Repository.read(KEY);
-
-			if (!user) {
-				user = await UserAPI.getUser();
-				Repository.write(KEY, user);
-			}
-
-			return user;
 		}
+		let user: User | undefined = Repository.read(KEY);
+
+		if (!user) {
+			user = await UserAPI.getUser();
+			Repository.write(KEY, user);
+		}
+
+		return user;
 	}
 
 	public static setUser(user: User) {

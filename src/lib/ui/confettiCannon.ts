@@ -35,7 +35,7 @@ export default class ConfettiCannon {
 				];
 
 				for (const placement of placements) {
-					confetti({
+					void confetti({
 						particleCount: PARTICLE_COUNT,
 						spread: SPREAD,
 						angle: placement.angle,
@@ -68,7 +68,7 @@ export default class ConfettiCannon {
 				last = now;
 				skew = Math.max(0.8, skew - 0.0005);
 
-				confetti({
+				void confetti({
 					particleCount: 1,
 					startVelocity: 0,
 					ticks: 500, // lifetime of each particle

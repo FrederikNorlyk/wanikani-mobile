@@ -1,0 +1,23 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"ignorePatterns": [".agents/skills/**"],
+	"plugins": ["typescript", "unicorn", "oxc"],
+	"categories": {
+		"correctness": "error",
+		"perf": "error",
+		"suspicious": "error"
+	},
+	"env": {
+		"builtin": true
+	},
+	"options": {
+		"denyWarnings": true,
+		"typeAware": true,
+		"typeCheck": true
+	},
+	"rules": {
+		"unicorn/prefer-add-event-listener": "off",
+		"typescript/no-extraneous-class": "off",
+		"no-underscore-dangle": "off"
+	}
+}

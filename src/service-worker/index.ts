@@ -11,33 +11,34 @@ const CACHE = `cache-${version}`;
 // against `url.pathname` in the `fetch` handler
 const ASSETS: string[] = [
 	...immutable.map((asset) =>
+		// oxlint-disable-next-line typescript/no-unsafe-type-assertion
 		resolve(asset.path as import('$app/types').PathnameWithSearchOrHash)
 	), // the Vite output
 	...assets.map((asset) =>
+		// oxlint-disable-next-line typescript/no-unsafe-type-assertion
 		resolve(asset.path as import('$app/types').PathnameWithSearchOrHash)
 	) // everything in `static`
 ];
 
+async function addFilesToCache() {
+	const cache = await caches.open(CACHE);
+	await cache.addAll(ASSETS);
+}
+
 self.addEventListener('install', (event) => {
 	// Create a new cache and add all files to it
-
-	async function addFilesToCache() {
-		const cache = await caches.open(CACHE);
-		await cache.addAll(ASSETS);
-	}
-
 	event.waitUntil(addFilesToCache());
 });
 
+async function deleteOldCaches() {
+	const keys = await caches.keys();
+	await Promise.all(
+		keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))
+	);
+}
+
 self.addEventListener('activate', (event) => {
 	// Remove previous cached data from disk
-
-	async function deleteOldCaches() {
-		for (const key of await caches.keys()) {
-			if (key !== CACHE) await caches.delete(key);
-		}
-	}
-
 	event.waitUntil(deleteOldCaches());
 });
 

@@ -1,17 +1,10 @@
-import Root, {
-	type ButtonProps,
-	type ButtonSize,
-	type ButtonVariant,
-	buttonVariants
-} from './button.svelte';
+import Root from './button.svelte';
 
 export {
-	//
-	Root as Button,
 	buttonVariants,
-	Root,
 	type ButtonProps,
 	type ButtonSize,
-	type ButtonVariant,
-	type ButtonProps as Props
-};
+	type ButtonVariant
+} from './button.ts';
+export { Root as Button, Root };
+export type { ButtonProps as Props } from './button.ts';

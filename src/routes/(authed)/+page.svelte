@@ -42,14 +42,14 @@
 	let numberOfLessons = $state(0);
 	let nextReviewData = $state<NextReviewData | null>(null);
 	let appState = $state<AppState>('loading');
-	let user = $state<User | undefined>(undefined);
+	let user = $state<User | undefined>();
 
 	// Used by the StudySessionFinished component to skip the 5-second wait
 	let timeoutAbortController = $state(new AbortController());
 
 	const subject = $derived(async () => {
 		if (studySession().index >= studySession().subjectIds.length) {
-			return undefined;
+			return;
 		}
 
 		const subjectId = studySession().subjectIds[studySession().index];
@@ -61,61 +61,60 @@
 		});
 	});
 
-	onMount(() => {
-		const refreshData = async () => {
-			appState = 'loading';
+	const refreshData = async () => {
+		appState = 'loading';
 
-			// Update the cached user
-			try {
-				user = await UserRepository.getUser({ forceSync: true });
-			} catch (e) {
+		// Update the cached user
+		try {
+			user = await UserRepository.getUser({ forceSync: true });
+		} catch (e) {
+			Log.error(e);
+			toast.error('Could not get user information');
+		}
+
+		const promises: Promise<void>[] = [];
+
+		const assignmentPromise = AssignmentService.refresh(
+			user?.reviewsPresentationOrder ?? 'shuffled'
+		)
+			.then(([a, n]) => {
+				assignments = a;
+				nextReviewData = n;
+			})
+			.catch((e) => {
 				Log.error(e);
-				toast.error('Could not get user information');
-			}
+				toast.error('Could not get assignments');
+			});
 
-			const promises: Promise<void>[] = [];
-
-			const assignmentPromise = AssignmentService.refresh(
-				user?.reviewsPresentationOrder ?? 'shuffled'
-			)
-				.then(([a, n]) => {
-					assignments = a;
-					nextReviewData = n;
+		promises.push(
+			assignmentPromise,
+			LessonAPI.getAvailableLessonsCount()
+				.then((count) => {
+					numberOfLessons = count;
 				})
 				.catch((e) => {
 					Log.error(e);
-					toast.error('Could not get assignments');
-				});
+					toast.error('Could not get available lessons');
+				})
+		);
 
-			promises.push(assignmentPromise);
+		if ((await SubjectsRepository.count()) === 0) {
+			appState = 'synchronizing';
 
 			promises.push(
-				LessonAPI.getAvailableLessonsCount()
-					.then((count) => {
-						numberOfLessons = count;
-					})
-					.catch((e) => {
-						Log.error(e);
-						toast.error('Could not get available lessons');
-					})
+				SubjectsRepository.synchronize().catch((e) => {
+					Log.error(e);
+					toast.error('Could not synchronize with WaniKani');
+				})
 			);
+		}
 
-			if ((await SubjectsRepository.count()) === 0) {
-				appState = 'synchronizing';
+		Promise.all(promises).finally(() => {
+			appState = 'loaded';
+		});
+	};
 
-				promises.push(
-					SubjectsRepository.synchronize().catch((e) => {
-						Log.error(e);
-						toast.error('Could not synchronize with WaniKani');
-					})
-				);
-			}
-
-			Promise.all(promises).finally(() => {
-				appState = 'loaded';
-			});
-		};
-
+	onMount(() => {
 		void refreshData();
 
 		const handleVisibilityChange = () => {
@@ -129,11 +128,9 @@
 
 			const metadata = AppMetadataRepository.get();
 
-			// eslint-disable-next-line svelte/prefer-svelte-reactivity
 			const lastFetchedDate = new Date(metadata.lastAssignmentsFetchTimestamp);
 			lastFetchedDate.setMinutes(0, 0, 0);
 
-			// eslint-disable-next-line svelte/prefer-svelte-reactivity
 			const currentDate = new Date();
 			currentDate.setMinutes(0, 0, 0);
 
