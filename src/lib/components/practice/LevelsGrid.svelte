@@ -34,8 +34,8 @@
 </script>
 
 {#each Array.from({ length: 60 }, (_, i) => i + 1) as level (level)}
-	{@const completed = progressCounts[level] ?? 0}
-	{@const total = subjectCounts[level] ?? 1}
+	{const completed = $derived(progressCounts[level] ?? 0)}
+	{const total = $derived(subjectCounts[level] ?? 1)}
 
 	<Button
 		class="h-auto w-auto rounded-md"

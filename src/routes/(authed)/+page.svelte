@@ -323,7 +323,7 @@
 		}}
 	/>
 {:else if appState === 'studying'}
-	{@const currentSubject = await subject()}
+	{const currentSubject = $derived(await subject())}
 	{#if !currentSubject}
 		Something went wrong. Could not get current subject
 	{:else}
