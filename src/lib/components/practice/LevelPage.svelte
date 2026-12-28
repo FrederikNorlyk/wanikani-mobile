@@ -91,7 +91,9 @@
 	{/snippet}
 
 	{#each subjects as subject (subject.id)}
-		{@const isCompleted = progress.find((p) => p.subjectId === subject.id)}
+		{const isCompleted = $derived(
+			progress.find((p) => p.subjectId === subject.id)
+		)}
 
 		<a href={subject.documentUrl} rel="external" target="_blank">
 			<SubjectCard class={cn('', { 'opacity-50': isCompleted })} {subject}>
