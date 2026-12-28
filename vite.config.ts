@@ -13,6 +13,9 @@ export default defineConfig(({ mode }) => {
 	);
 
 	return {
+		staged: {
+			'*': 'vp check --fix'
+		},
 		fmt: {
 			useTabs: true,
 			singleQuote: true,
