@@ -48,7 +48,6 @@
 		"@types/web-push": "^3.6.4",
 		"bits-ui": "^2.24.1",
 		"globals": "^17.15.0",
-		"husky": "^9.1.7",
 		"lint-staged": "^17.7.0",
 		"mode-watcher": "^1.1.0",
 		"oxfmt": "^0.84.0",
