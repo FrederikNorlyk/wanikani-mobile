@@ -8,17 +8,17 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"scripts": {
-		"dev": "vite dev",
-		"dev:host": "vite dev --host",
-		"build": "svelte-kit sync && vite build",
-		"preview": "vite preview",
-		"prepare": "husky",
+		"prepare": "vp config --no-agent",
+		"dev": "vp dev",
+		"dev:host": "vp dev --host",
+		"build": "svelte-kit sync && vp build",
+		"preview": "vp preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"lint": "svelte-kit sync && oxlint",
-		"lint:fix": "svelte-kit sync && oxlint --fix",
-		"format": "oxfmt",
-		"format:check": "oxfmt --check"
+		"lint": "svelte-kit sync && vp lint",
+		"lint:fix": "svelte-kit sync && vp lint --fix",
+		"format": "vp fmt",
+		"format:check": "vp fmt --check"
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.9.0",
@@ -48,11 +48,7 @@
 		"@types/web-push": "^3.6.4",
 		"bits-ui": "^2.24.1",
 		"globals": "^17.15.0",
-		"husky": "^9.1.7",
-		"lint-staged": "^17.7.0",
 		"mode-watcher": "^1.1.0",
-		"oxfmt": "^0.84.0",
-		"oxlint": "^1.99.0",
 		"svelte": "^5.60.2",
 		"svelte-check": "^4.8.0",
 		"svelte-sonner": "^1.2.3",
@@ -62,11 +58,8 @@
 		"tw-animate-css": "^1.4.0",
 		"typescript": "6.0.3",
 		"vaul-svelte": "^1.0.0-next.7",
-		"vite": "^8.4.2"
-	},
-	"lint-staged": {
-		"*": "oxfmt --no-error-on-unmatched-pattern",
-		"*.{js,jsx,ts,tsx,mjs,cjs,svelte}": "npm run lint"
+		"vite": "catalog:",
+		"vite-plus": "catalog:"
 	},
 	"engines": {
 		"node": "24.x"
