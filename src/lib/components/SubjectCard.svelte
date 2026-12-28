@@ -20,13 +20,13 @@
 <section
 	class={cn(
 		'paper-effect flex flex-col items-center justify-center gap-2 rounded-md border-2 p-4 text-center sm:p-6',
-		className
+		className,
+		{
+			kanji: subject.type === 'kanji',
+			radical: subject.type === 'radical',
+			vocab: subject.type === 'vocabulary' || subject.type === 'kana_vocabulary'
+		}
 	)}
-	class:kanji={subject.type === 'kanji'}
-	class:radical={subject.type === 'radical'}
-	class:vocab={
-		subject.type === 'vocabulary' || subject.type === 'kana_vocabulary'
-	}
 	{...restProps}
 >
 	{@render children()}
