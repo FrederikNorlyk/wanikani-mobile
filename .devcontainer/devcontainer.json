@@ -8,5 +8,13 @@
 	"appPort": [5173],
 	"runArgs": ["-p", "5173:5173"],
 	"remoteUser": "vp",
-	"containerUser": "vp"
+	"containerUser": "vp",
+	"customizations": {
+		"jetbrains": {
+			"plugins": [
+				"dev.blachut.svelte.lang",
+				"com.github.oxc.project.oxcintellijplugin"
+			]
+		}
+	}
 }
