@@ -37,7 +37,8 @@ export default defineConfig(({ mode }) => {
 				'pnpm-lock.yaml',
 				'yarn.lock',
 				'/static/',
-				'.idea'
+				'.idea',
+				'.agents/skills/**'
 			]
 		},
 		lint: {
